@@ -84,6 +84,11 @@ export const projects: Project[] = [
       { label: 'Source', href: 'https://github.com/subhajitlucky/kalia', kind: 'source' },
       { label: 'KALIA console', href: '/kalia', kind: 'evidence' },
       {
+        label: 'Current public base v0.3.1',
+        href: 'https://huggingface.co/kalia-lm/kalia-v031',
+        kind: 'live',
+      },
+      {
         label: 'v0.1.2 weights and model card',
         href: 'https://huggingface.co/kalia-lm/kalia-v012',
         kind: 'live',

@@ -105,7 +105,11 @@ describe('KaliaPage', () => {
   it('offers verification links and a citation block', () => {
     render(<KaliaPage />);
 
-    expect(screen.getByRole('link', { name: /download the weights/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /current base.*v0\.3\.1/i })).toHaveAttribute(
+      'href',
+      'https://huggingface.co/kalia-lm/kalia-v031',
+    );
+    expect(screen.getByRole('link', { name: /first release.*v0\.1\.2/i })).toHaveAttribute(
       'href',
       'https://huggingface.co/kalia-lm/kalia-v012',
     );

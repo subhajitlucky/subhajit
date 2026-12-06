@@ -53,7 +53,7 @@ export function KaliaNav() {
           github
         </a>
         <a href="https://huggingface.co/kalia-lm/kalia-v012" target="_blank" rel="noopener noreferrer">
-          weights
+          v0.1.2 weights
         </a>
         <KaliaThemeToggle />
       </div>
@@ -138,11 +138,19 @@ export function KaliaHero() {
       <div className="kalia-cta-row">
         <a
           className="kalia-cta kalia-cta-primary"
+          href="https://huggingface.co/kalia-lm/kalia-v031"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Current base v0.3.1
+        </a>
+        <a
+          className="kalia-cta"
           href="https://huggingface.co/kalia-lm/kalia-v012"
           target="_blank"
           rel="noopener noreferrer"
         >
-          download the weights
+          First release v0.1.2
         </a>
         <a
           className="kalia-cta"
@@ -561,7 +569,7 @@ export function LinksSection() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <strong>Weights + model card</strong>
+          <strong>v0.1.2 weights + model card</strong>
           <span>Apache-2.0 weights, safetensors and resumable checkpoint, full model card.</span>
         </a>
         <a
