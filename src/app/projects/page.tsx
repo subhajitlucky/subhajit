@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { projects, supportingWork } from '@/data/projects';
 import { siteConfig } from '@/data/site';
-import { externalLinkProps } from '@/lib/urls';
+import { externalLinkProps, isExternalUrl } from '@/lib/urls';
 
 const description =
   'Four case studies across developer tools, AI systems, and full-stack product work by Subhajit Pradhan.';
@@ -79,11 +79,17 @@ export default function ProjectsPage() {
               </div>
               <p className="more-work-status">{item.status}</p>
               <div className="more-work-links">
-                {item.links.map((link) => (
-                  <a key={link.href} href={link.href} {...externalLinkProps}>
-                    {link.label}
-                  </a>
-                ))}
+                {item.links.map((link) =>
+                  isExternalUrl(link.href) ? (
+                    <a key={link.href} href={link.href} {...externalLinkProps}>
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link key={link.href} href={link.href}>
+                      {link.label}
+                    </Link>
+                  ),
+                )}
               </div>
             </li>
           ))}

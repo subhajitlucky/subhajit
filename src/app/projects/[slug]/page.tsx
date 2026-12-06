@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/JsonLd';
-import { getProject, projects } from '@/data/projects';
+import { getProject, projectCaseStudies } from '@/data/projects';
 import { createProjectMetadata } from '@/lib/metadata';
 import { projectStructuredData } from '@/lib/structured-data';
 import { externalLinkProps, isExternalUrl } from '@/lib/urls';
@@ -12,7 +12,7 @@ type ProjectPageProps = {
 };
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return projectCaseStudies.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {

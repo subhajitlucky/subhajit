@@ -1,14 +1,14 @@
 import { ImageResponse } from 'next/og';
 
 import { ArticleOgImage } from '@/components/ArticleOgImage';
-import { getProject, projects } from '@/data/projects';
+import { getProject, projectCaseStudies } from '@/data/projects';
 import { siteConfig } from '@/data/site';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return projectCaseStudies.map((project) => ({ slug: project.slug }));
 }
 
 export default async function ProjectOpenGraphImage({

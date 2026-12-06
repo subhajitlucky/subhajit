@@ -247,17 +247,82 @@ export const projects: Project[] = [
   },
 ];
 
-export const supportingWork: SupportingWork[] = [
+const supportingCaseStudies: Project[] = [
   {
-    title: 'CSCosmos',
+    slug: 'campushelper',
+    title: 'CampusHelper',
     status: 'Live',
-    summary:
-      'A computer-science learning hub: 245 topics, 47 native visualizers, and 1,500+ static pages from one typed catalog.',
+    category: 'Full-stack product',
+    summary: 'A campus lost-and-found platform with photo reports, search, claims, and moderation.',
+    whatItIs:
+      'Students can post lost or found items, search reports, and coordinate a handover. Administrators can review reports and manage listings.',
+    problem:
+      'Campus chat groups make it easy to post a lost item, but old reports are hard to find and ownership claims are hard to track.',
+    system:
+      'Next.js handles public search and signed-in reports. Google sign-in runs through NextAuth, Prisma connects to PostgreSQL on Supabase, and Vercel Blob stores uploaded photos.',
+    decisions: [
+      'Keep search public and require sign-in for posting and claims.',
+      'Validate submitted data on the server and use PostgreSQL row-level policies for application records.',
+    ],
+    proof: [
+      'The live site exposes searchable reports and shows how reporting, matching, and verified handover fit together.',
+      'The repository includes unit tests and PostgreSQL-backed integration tests for admin routes.',
+    ],
+    tradeoffs: [
+      'The integration tests require a configured PostgreSQL database and skip when DATABASE_URL is unset.',
+      'The non-admin item and claim APIs do not have the same database-backed test coverage.',
+    ],
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'NextAuth', 'Vercel Blob'],
     links: [
-      { label: 'Visit', href: 'https://cscosmos.vercel.app' },
-      { label: 'Source', href: 'https://github.com/subhajitlucky/cscosmos' },
+      { label: 'Live', href: 'https://campushelper.vercel.app', kind: 'live' },
+      { label: 'Source', href: 'https://github.com/subhajitlucky/campushelper', kind: 'source' },
     ],
   },
+  {
+    slug: 'cscosmos',
+    title: 'CSCosmos',
+    status: 'Live',
+    category: 'Learning systems',
+    summary:
+      'A searchable computer-science learning hub with native interactive topic modules.',
+    whatItIs:
+      'A learning hub that organizes computer science into searchable domains and interactive lessons, with planned modules marked in the catalog.',
+    problem:
+      'Standalone computer-science demos can explain a concept well, but learners need a way to find related topics and follow a path through them.',
+    system:
+      'A typed topic catalog drives domain pages, search, topic status, and statically generated routes. Interactive engines run inside the same Next.js application.',
+    decisions: [
+      'Use one typed catalog for navigation, search, and route generation.',
+      'Distinguish live modules from planned topics in the catalog.',
+    ],
+    proof: [
+      'The live site offers domain browsing, topic search, and interactive lessons.',
+      'The repository includes Playwright smoke tests against a production build.',
+    ],
+    tradeoffs: [
+      'Planned topics are visible before their interactive modules are ready.',
+      'Native engines share a deployment pipeline and add to the code maintained in the main application.',
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'Static generation', 'Vercel'],
+    links: [
+      { label: 'Live', href: 'https://cscosmos.vercel.app', kind: 'live' },
+      { label: 'Source', href: 'https://github.com/subhajitlucky/cscosmos', kind: 'source' },
+    ],
+  },
+];
+
+export const projectCaseStudies = [...projects, ...supportingCaseStudies];
+
+export const supportingWork: SupportingWork[] = [
+  ...supportingCaseStudies.map(({ slug, title, status, summary, links }) => ({
+    title,
+    status,
+    summary,
+    links: [
+      { label: 'Case study', href: `/projects/${slug}` },
+      ...links.map(({ label, href }) => ({ label, href })),
+    ],
+  })),
   {
     title: 'SmritiFlow',
     status: 'Published CLI',
@@ -281,5 +346,5 @@ export const supportingWork: SupportingWork[] = [
 ];
 
 export function getProject(slug: string) {
-  return projects.find((project) => project.slug === slug);
+  return projectCaseStudies.find((project) => project.slug === slug);
 }

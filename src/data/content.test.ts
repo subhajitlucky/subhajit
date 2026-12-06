@@ -35,7 +35,7 @@ describe('portfolio content integrity', () => {
     expect(JSON.stringify(currentRole).toLowerCase()).not.toContain('hema');
   });
 
-  it('keeps four case studies and three supporting one-liners', () => {
+  it('keeps four featured case studies and lists the supporting work', () => {
     expect(projects.map((project) => project.slug)).toEqual([
       'kalia',
       'codebase-doctor',
@@ -43,6 +43,7 @@ describe('portfolio content integrity', () => {
       'tarka-sabha',
     ]);
     expect(supportingWork.map((item) => item.title)).toEqual([
+      'CampusHelper',
       'CSCosmos',
       'SmritiFlow',
       'ChitraData',

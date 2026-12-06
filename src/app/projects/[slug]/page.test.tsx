@@ -81,7 +81,21 @@ describe('ProjectPage', () => {
   });
 
   it('pre-renders every canonical project route', () => {
-    expect(generateStaticParams()).toEqual(projects.map((project) => ({ slug: project.slug })));
+    expect(generateStaticParams()).toEqual(
+      expect.arrayContaining(projects.map((project) => ({ slug: project.slug }))),
+    );
+  });
+
+  it.each([
+    ['campushelper', 'CampusHelper', 'https://campushelper.vercel.app'],
+    ['cscosmos', 'CSCosmos', 'https://cscosmos.vercel.app'],
+  ])('restores the public case study at /projects/%s', async (slug, title, liveUrl) => {
+    expect(generateStaticParams()).toContainEqual({ slug });
+    render(await ProjectPage({ params: Promise.resolve({ slug }) }));
+
+    expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Live' })).toHaveAttribute('href', liveUrl);
+    expect(screen.getByRole('heading', { name: 'What I built' })).toBeInTheDocument();
   });
 
   it('returns not found for an unknown project', async () => {
