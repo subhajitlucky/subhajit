@@ -1,16 +1,16 @@
 import { render, screen, within } from '@testing-library/react';
 import { posts } from '@/data/posts';
-import { projects } from '@/data/projects';
+import { getProject } from '@/data/projects';
 import { experience, siteConfig } from '@/data/site';
 import HomePage from './page';
 
 describe('HomePage', () => {
-  it('opens with evidence-first positioning and hiring links', () => {
+  it('leads with backend and full-stack work and keeps hiring links', () => {
     render(<HomePage />);
 
     expect(screen.getByRole('heading', { level: 1, name: siteConfig.role })).toBeInTheDocument();
     expect(screen.getByText(siteConfig.name)).toBeInTheDocument();
-    expect(screen.getByText(siteConfig.summary)).toBeInTheDocument();
+    expect(screen.getByText('I build APIs, dashboards and background jobs with TypeScript, Node.js and PostgreSQL.')).toBeInTheDocument();
     expect(screen.getByText(siteConfig.availability)).toBeInTheDocument();
 
     expect(screen.getByRole('link', { name: 'Resume' })).toHaveAttribute(
@@ -31,24 +31,27 @@ describe('HomePage', () => {
     );
   });
 
-  it('renders the four flagship projects in order', () => {
+  it('puts CampusHelper and Codebase Doctor first', () => {
     render(<HomePage />);
 
     const cards = screen.getAllByTestId('project-card');
-    expect(cards).toHaveLength(projects.length);
-
-    expect(cards.map((card) => within(card).getByRole('heading').textContent)).toEqual(
-      projects.map((project) => project.title),
-    );
+    expect(cards.map((card) => within(card).getByRole('heading').textContent)).toEqual([
+      'CampusHelper',
+      'Codebase Doctor',
+      'Tarka Sabha',
+      'KALIA',
+    ]);
   });
 
-  it('renders useful source and product actions for each project', () => {
+  it('keeps useful product actions and reduces KALIA to one case-study link', () => {
     render(<HomePage />);
 
     const cards = screen.getAllByTestId('project-card');
     const allowedKinds = new Set(['source', 'package', 'live']);
 
-    for (const [index, project] of projects.entries()) {
+    for (const [index, slug] of ['campushelper', 'codebase-doctor', 'tarka-sabha'].entries()) {
+      const project = getProject(slug);
+      if (!project) throw new Error(`Missing canonical project: ${slug}`);
       const rowLinks = within(cards[index]).getAllByRole('link');
       const detailsLink = rowLinks.find(
         (link) =>
@@ -68,6 +71,10 @@ describe('HomePage', () => {
         }
       }
     }
+
+    const kalia = within(cards[3]).getAllByRole('link');
+    expect(kalia).toHaveLength(1);
+    expect(kalia[0]).toHaveAttribute('href', '/projects/kalia');
   });
 
   it('keeps the two current roles and drops the trainee entry', () => {
@@ -106,10 +113,10 @@ describe('HomePage', () => {
     const contact = screen.getByRole('heading', { name: 'Get in touch' });
 
     expect(
-      work.compareDocumentPosition(experienceHeading) & Node.DOCUMENT_POSITION_FOLLOWING,
+      experienceHeading.compareDocumentPosition(work) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
-      experienceHeading.compareDocumentPosition(writing) & Node.DOCUMENT_POSITION_FOLLOWING,
+      work.compareDocumentPosition(writing) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(writing.compareDocumentPosition(contact) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
