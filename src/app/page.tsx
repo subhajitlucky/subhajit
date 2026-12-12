@@ -1,9 +1,14 @@
 import Link from 'next/link';
 import { ProjectCard } from '@/components/ProjectCard';
 import { posts } from '@/data/posts';
-import { projects } from '@/data/projects';
+import { projectCaseStudies } from '@/data/projects';
 import { experience, siteConfig } from '@/data/site';
 import { externalLinkProps } from '@/lib/urls';
+
+const homeProjectSlugs = ['campushelper', 'codebase-doctor', 'tarka-sabha', 'kalia'];
+const homeProjects = homeProjectSlugs.flatMap((slug) =>
+  projectCaseStudies.filter((project) => project.slug === slug),
+);
 
 const homeWritingSlugs = [
   'five-postgres-rls-mistakes',
@@ -27,7 +32,7 @@ export default function HomePage() {
         </p>
         <p className="intro-name">{siteConfig.name}</p>
         <h1 id="intro-title">{siteConfig.role}</h1>
-        <p className="intro-summary">{siteConfig.summary}</p>
+        <p className="intro-summary">I build APIs, dashboards and background jobs with TypeScript, Node.js and PostgreSQL.</p>
         <div className="intro-links" aria-label="Contact and profile links">
           <a href={siteConfig.links.email}>Email</a>
           <a href={siteConfig.resumePath}>Resume</a>
@@ -37,18 +42,6 @@ export default function HomePage() {
           <a href={siteConfig.links.linkedin} {...externalLinkProps}>
             LinkedIn
           </a>
-        </div>
-      </section>
-
-      <section className="content-section" aria-labelledby="work-title">
-        <div className="section-heading">
-          <h2 id="work-title">Selected work</h2>
-          <Link href="/projects">All work</Link>
-        </div>
-        <div className="project-grid">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
         </div>
       </section>
 
@@ -69,6 +62,18 @@ export default function HomePage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="content-section" aria-labelledby="work-title">
+        <div className="section-heading">
+          <h2 id="work-title">Selected work</h2>
+          <Link href="/projects">All work</Link>
+        </div>
+        <div className="project-grid">
+          {homeProjects.map((project) => (
+            <ProjectCard key={project.slug} project={project} compact={project.slug === 'kalia'} />
+          ))}
+        </div>
       </section>
 
       <section className="content-section" aria-labelledby="writing-title">
