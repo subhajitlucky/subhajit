@@ -5,7 +5,7 @@ module.exports = {
         'http://127.0.0.1:3177/',
         'http://127.0.0.1:3177/projects',
         'http://127.0.0.1:3177/kalia',
-        'http://127.0.0.1:3177/writing/tarka-sabha-council',
+        'http://127.0.0.1:3177/writing/kalia-build-log',
       ],
       numberOfRuns: 1,
       startServerCommand: 'npm run start -- --hostname 127.0.0.1 --port 3177',
